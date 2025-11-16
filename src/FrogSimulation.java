@@ -14,13 +14,14 @@ public class FrogSimulation
         goalDistance = dist;
         maxHops = numHops;
     }
+
     /** Returns an integer representing the distance, in inches, to be moved when the frog hops.
      */
     private int hopDistance()
     {
         int minDistance = -2 * goalDistance / maxHops;
         int maxDistance = 8 * goalDistance / maxHops;
-        return (int)(Math.random() * (maxDistance - minDistance) + minDistance);
+        return (int) (Math.random() * (maxDistance - minDistance) + minDistance);
     }
 
     /** Simulates a frog attempting to reach the goal as described in part (a).
@@ -31,16 +32,11 @@ public class FrogSimulation
     {
         int currentDistance = 0;
         int numOfHops = 0;
-        while(numOfHops <= maxHops)
+        while(numOfHops < maxHops)
         {
-            if(currentDistance < goalDistance || currentDistance >= 0)
-            {
-                currentDistance = currentDistance + hopDistance();
-            }
-            else
-            {
-                return currentDistance >= goalDistance;
-            }
+            if(currentDistance >= goalDistance) return true;
+            if(currentDistance < 0) return false;
+            currentDistance = currentDistance + hopDistance();
             numOfHops++;
         }
         return false;
@@ -52,6 +48,11 @@ public class FrogSimulation
      */
     public double runSimulations(int num)
     {
-        return 0.0;
+        int numOfSuccesses = 0;
+        for(int i = 0; i < num; i++)
+        {
+            if(this.simulate()) numOfSuccesses++;
+        }
+        return (double) numOfSuccesses / num;
     }
 }
