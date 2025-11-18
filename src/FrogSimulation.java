@@ -38,6 +38,7 @@ public class FrogSimulation
             if(currentDistance < 0) return false;
             currentDistance = currentDistance + hopDistance();
             numOfHops++;
+            System.out.println(numOfHops + " " + currentDistance);
         }
         return false;
     }
